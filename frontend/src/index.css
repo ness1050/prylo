@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; --bg:#eef3f2; --card:#fff; --ink:#14201e; --brand:#0f4c45; --on:#fff; --line:#c9d6d3; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#0f1917; --card:#182623; --ink:#e8f1ef; --brand:#7fd1c1; --on:#0f1917; --line:#304540; } }
+@layer base {
+  body { background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; line-height: 1.15; }
+  h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; max-width: 15ch; margin: 24px 0; }
+  h2 { @apply text-2xl font-bold my-4; }
+  header, footer { border-color: var(--line) !important; }
+  :focus-visible { @apply outline outline-4 outline-sun; }
+}
+@layer components {
+  .field { display:block; width:100%; margin:4px 0 12px; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+  .btn { display:inline-block; padding:10px 16px; border-radius:8px; font-weight:600; background:var(--brand); color:var(--on); }
+  .card { display:block; overflow:hidden; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+  .ticket { padding:16px; max-width:440px; border:2px dashed var(--brand); border-radius:14px; background:var(--card); }
+  .grid-cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* Dark holographic theme */
+:root, :root:root { color-scheme: dark; --bg:#07060f; --card:#12101f; --ink:#f4f2ff; --brand:#b3a4ff; --on:#0b0820; --line:#2c2848; }
+.holo { border-radius: 24px; color: #fff; background:
+  radial-gradient(60% 70% at 8% 0%, #8e1f78cc, transparent 70%),
+  radial-gradient(45% 80% at 100% 95%, #0f7c7acc, transparent 70%),
+  radial-gradient(35% 50% at 0% 100%, #7a3b3bcc, transparent 70%),
+  radial-gradient(70% 90% at 65% 30%, #1d4fb8cc, transparent 70%),
+  #1b1247; }
+.pill { border-radius: 999px; background: #12101fe6; border: 1px solid #ffffff22; backdrop-filter: blur(12px); }
+.btn { border-radius: 999px; }
+.btn-solid { background: #fff; color: #0b0820; }
+.btn-line { background: transparent; color: #fff; border: 1px solid #ffffffaa; }
+.card { border-radius: 20px; height: 100%; transition: border-color .3s, box-shadow .3s; }
+.card:hover, .card:focus-visible { border-color: var(--brand); box-shadow: 0 10px 40px #7b5cff55; }
+.ticket { border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 40px #7b5cff33; }
